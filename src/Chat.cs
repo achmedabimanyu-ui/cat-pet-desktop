@@ -149,7 +149,8 @@ namespace CatPet
         void ToggleVoice()
         {
             Voice.On = !Voice.On; if (!Voice.On) return; Voice.Find();
-            if (!Voice.Indonesian) Add(false, "Suara nyala, tapi Windows-mu belum punya suara Indonesia, jadi logatku bakal aneh. Pasang lewat Pengaturan > Waktu & bahasa > Ucapan > Tambah suara > Indonesia, lalu nyalakan ulang aku."); Voice.Say("Halo, aku " + Settings.Name + ".");
+            if (!Settings.En && !Voice.Indonesian) Add(false, "Suara nyala, tapi Windows-mu belum punya suara Indonesia, jadi logatku bakal aneh. Pasang lewat Pengaturan > Waktu & bahasa > Ucapan > Tambah suara > Indonesia, lalu nyalakan ulang aku.");
+            Voice.Say(Settings.T("Hi, I'm " + Settings.Name + ".", "Halo, aku " + Settings.Name + "."));
         }
         /// <summary>Opens Windows' own voice typing for the text box.</summary>
         void Dictate() { input.Activate(); input.Box.Focus(); Native.keybd_event(0x5B, 0, 0, IntPtr.Zero); Native.keybd_event(0x48, 0, 0, IntPtr.Zero); Native.keybd_event(0x48, 0, 2, IntPtr.Zero); Native.keybd_event(0x5B, 0, 2, IntPtr.Zero); }

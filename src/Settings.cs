@@ -28,6 +28,9 @@ namespace CatPet
         public static readonly float[] Sizes = { .42f, .56f, .74f, 1f };
         public static float Size { get { float v; return float.TryParse(Get("size", ""), NumberStyles.Float, CultureInfo.InvariantCulture, out v) ? M.Clamp(v, .3f, 2) : Sizes[1]; } set { Set("size", value.ToString(CultureInfo.InvariantCulture)); } }
         public static string Name { get { return Get("name", "Miko"); } }
+        public static string Lang { get { var l = Get("lang", "en").ToLowerInvariant(); return l == "id" ? "id" : "en"; } set { Set("lang", value == "id" ? "id" : "en"); } }
+        public static bool En { get { return Lang == "en"; } }
+        public static string T(string en, string id) { return En ? en : id; }
 
         static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd"); } }
         public static int Glasses { get { return Get("glassday", "") == Today ? Int("glasses", 0) : 0; } }

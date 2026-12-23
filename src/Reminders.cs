@@ -76,14 +76,36 @@ namespace CatPet
             var r = new Reminder(); r.Kind = k; r.Icon = Keys[(int)k];
             switch (k)
             {
-                case Kind.Water: r.Title = M.Pick("Minum dulu, yuk", "Haus nggak?", "Air putih datang"); r.Body = M.Pick("Seteguk dua teguk juga boleh. Aku tungguin.", "Aku udah capek-capek bawain, lho.", "Badanmu butuh air, bukan cuma kopi."); r.Ok = "Udah minum"; break;
-                case Kind.Eyes: r.Title = M.Pick("Matanya istirahat dulu", "Kedip, dong"); r.Body = "Lihat yang jauh 20 detik. Bareng aku, ya."; r.Ok = "Mulai"; break;
-                case Kind.Rest: r.Title = M.Pick("Berdiri bentar, yuk", "Stretching dulu"); r.Body = SessionMinutes > 20 ? "Kamu udah " + Dur(session) + " di depan laptop. Lurusin punggung kayak aku." : "Lurusin punggung kayak aku. Enak, lho."; r.Ok = "Oke, istirahat"; break;
-                case Kind.App: r.Title = "Masih di " + AppName + " aja?"; r.Body = "Udah lama, lho. Jeda sebentar, terus lanjut lagi."; r.Ok = "Iya, jeda"; break;
-                default: r.Title = M.Pick("Udah malam, lho", "Tidur, yuk"); r.Body = "Sekarang jam " + DateTime.Now.ToString("HH.mm") + ". Kerjaannya masih ada besok."; r.Ok = "Bentar lagi tidur"; break;
+                case Kind.Water:
+                    r.Title = Settings.T(M.Pick("Time for water", "Thirsty?", "Water break"), M.Pick("Minum dulu, yuk", "Haus nggak?", "Air putih datang"));
+                    r.Body = Settings.T(M.Pick("A few sips are enough. I'll wait.", "I carried this all the way here.", "Your body needs water, not just coffee."), M.Pick("Seteguk dua teguk juga boleh. Aku tungguin.", "Aku udah capek-capek bawain, lho.", "Badanmu butuh air, bukan cuma kopi."));
+                    r.Ok = Settings.T("Drank water", "Udah minum");
+                    break;
+                case Kind.Eyes:
+                    r.Title = Settings.T(M.Pick("Rest your eyes", "Blink break"), M.Pick("Matanya istirahat dulu", "Kedip, dong"));
+                    r.Body = Settings.T("Look at something far away for 20 seconds. With me.", "Lihat yang jauh 20 detik. Bareng aku, ya.");
+                    r.Ok = Settings.T("Start", "Mulai");
+                    break;
+                case Kind.Rest:
+                    r.Title = Settings.T(M.Pick("Stand up for a bit", "Time to stretch"), M.Pick("Berdiri bentar, yuk", "Stretching dulu"));
+                    r.Body = SessionMinutes > 20
+                        ? Settings.T("You've been at your laptop for " + Dur(session) + ". Stretch your back like me.", "Kamu udah " + Dur(session) + " di depan laptop. Lurusin punggung kayak aku.")
+                        : Settings.T("Stretch your back like me. Feels good.", "Lurusin punggung kayak aku. Enak, lho.");
+                    r.Ok = Settings.T("Okay, resting", "Oke, istirahat");
+                    break;
+                case Kind.App:
+                    r.Title = Settings.T("Still in " + AppName + "?", "Masih di " + AppName + " aja?");
+                    r.Body = Settings.T("It's been a while. Take a short pause, then continue.", "Udah lama, lho. Jeda sebentar, terus lanjut lagi.");
+                    r.Ok = Settings.T("Take a pause", "Iya, jeda");
+                    break;
+                default:
+                    r.Title = Settings.T(M.Pick("It's getting late", "Time for bed"), M.Pick("Udah malam, lho", "Tidur, yuk"));
+                    r.Body = Settings.T("It's " + DateTime.Now.ToString("HH:mm") + ". Tomorrow still has plenty of time for work.", "Sekarang jam " + DateTime.Now.ToString("HH.mm") + ". Kerjaannya masih ada besok.");
+                    r.Ok = Settings.T("Going to sleep", "Bentar lagi tidur");
+                    break;
             }
             return r;
         }
-        static string Dur(float s) { int m = (int)(s / 60); return m < 60 ? m + " menit" : m % 60 < 5 ? m / 60 + " jam" : m / 60 + " jam " + m % 60 + " menit"; }
+        static string Dur(float s) { int m = (int)(s / 60); return Settings.En ? (m < 60 ? m + " min" : m % 60 < 5 ? m / 60 + " hr" : m / 60 + " hr " + m % 60 + " min") : (m < 60 ? m + " menit" : m % 60 < 5 ? m / 60 + " jam" : m / 60 + " jam " + m % 60 + " menit"); }
     }
 }

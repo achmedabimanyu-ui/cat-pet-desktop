@@ -36,7 +36,12 @@ namespace CatPet
         }
         public string NeuralVoice
         {
-            get { return Settings.Text("voiceName", DefaultNeuralVoice); }
+            get
+            {
+                string custom = Settings.Text("voiceName", "");
+                if (!string.IsNullOrEmpty(custom)) return custom;
+                return Settings.En ? "en-US-AndrewNeural" : DefaultNeuralVoice;
+            }
         }
         public string Rate
         {
